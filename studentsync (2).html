@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentSync — Your school day, in one place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#0A0F26;
+  --navy-900:#0F1638;
+  --navy-800:#16204A;
+  --navy-700:#202C5E;
+  --indigo:#5B4EF2;
+  --indigo-600:#4C3FE0;
+  --indigo-50:#EEEBFE;
+  --bg:#F4F5FA;
+  --surface:#FFFFFF;
+  --border:#E6E8F2;
+  --border-soft:#EEF0F7;
+  --text:#161A32;
+  --text-muted:#6C7189;
+  --text-faint:#9498AC;
+  --green:#159A6B;
+  --green-bg:#E4F7EF;
+  --amber:#B8790A;
+  --amber-bg:#FCF0DA;
+  --red:#D6303C;
+  --red-bg:#FCE8E9;
+  --blue:#2E6BE6;
+  --blue-bg:#E9F0FE;
+  --radius-lg:18px;
+  --radius-md:14px;
+  --radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(15,22,56,0.04), 0 1px 1px rgba(15,22,56,0.03);
+  --shadow-md:0 8px 24px -8px rgba(15,22,56,0.12);
+  --shadow-lg:0 20px 48px -12px rgba(15,22,56,0.18);
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;}
+button{font-family:inherit; cursor:pointer;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+input,select{font-family:inherit;}
+
+:focus-visible{outline:2px solid var(--indigo); outline-offset:2px; border-radius:6px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+
+/* ============ LOGIN SCREEN ============ */
+#login-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(91,78,242,0.35), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(46,107,230,0.25), transparent 40%),
+    var(--navy-950);
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+}
+#login-screen .grain-nodes{position:absolute; inset:0; opacity:0.5;}
+.login-wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:940px;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  background:var(--surface);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.login-visual{
+  background:linear-gradient(155deg, var(--navy-900), var(--navy-800) 55%, var(--indigo-600));
+  padding:44px 40px;
+  color:#fff;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:560px;
+  overflow:hidden;
+}
+.login-visual .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:-0.01em;}
+.login-visual .brand .dot{width:10px; height:10px; border-radius:3px; background:#fff; box-shadow:14px 0 0 rgba(255,255,255,0.55), 28px 0 0 rgba(255,255,255,0.28);}
+.login-visual h2{font-family:var(--font-display); font-size:30px; line-height:1.25; font-weight:600; margin-top:40px; max-width:320px;}
+.login-visual p.tag{color:rgba(255,255,255,0.65); margin-top:14px; font-size:14.5px; max-width:300px; line-height:1.6;}
+.login-stats{display:flex; gap:22px; margin-top:auto; padding-top:32px; border-top:1px solid rgba(255,255,255,0.12);}
+.login-stats div b{display:block; font-family:var(--font-display); font-size:22px;}
+.login-stats div span{font-size:12px; color:rgba(255,255,255,0.6);}
+.constellation{position:absolute; inset:0; z-index:0; opacity:0.55;}
+
+.login-form-side{padding:48px 44px; display:flex; flex-direction:column; justify-content:center;}
+.login-form-side .eyebrow{font-size:12px; font-weight:600; letter-spacing:0.08em; color:var(--indigo); text-transform:uppercase;}
+.login-form-side h1{font-family:var(--font-display); font-size:26px; margin-top:8px; font-weight:600;}
+.login-form-side p.sub{color:var(--text-muted); font-size:14px; margin-top:6px;}
+.role-toggle{display:flex; gap:8px; margin-top:22px; background:var(--bg); padding:4px; border-radius:12px;}
+.role-toggle button{flex:1; padding:8px 6px; font-size:12.5px; font-weight:600; border:none; background:transparent; border-radius:9px; color:var(--text-muted); transition:all .15s;}
+.role-toggle button.active{background:var(--surface); color:var(--navy-900); box-shadow:var(--shadow-sm);}
+.field{margin-top:16px;}
+.field label{font-size:12.5px; font-weight:600; color:var(--text); display:block; margin-bottom:6px;}
+.field .input-row{position:relative;}
+.field input{
+  width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:11px; font-size:14px; background:#fcfcfe; color:var(--text); transition:border-color .15s;
+}
+.field input:focus{border-color:var(--indigo); background:#fff;}
+.pw-toggle{position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:11.5px; font-weight:600; color:var(--indigo); padding:4px;}
+.secure-note{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-faint); margin-top:14px;}
+.secure-note svg{width:13px; height:13px; flex-shrink:0;}
+.btn-primary-lg{
+  width:100%; margin-top:20px; padding:12.5px; border:none; border-radius:12px;
+  background:linear-gradient(120deg, var(--indigo), var(--indigo-600));
+  color:#fff; font-weight:600; font-size:14.5px; box-shadow:0 10px 24px -8px rgba(91,78,242,0.55);
+  transition:transform .15s, box-shadow .15s;
+}
+.btn-primary-lg:hover{transform:translateY(-1px); box-shadow:0 14px 30px -8px rgba(91,78,242,0.6);}
+.login-foot{margin-top:18px; text-align:center; font-size:12.5px; color:var(--text-faint);}
+
+/* ============ APP SHELL ============ */
+#app{display:none; min-height:100vh;}
+#app.visible{display:grid; grid-template-columns:248px 1fr;}
+
+/* Sidebar */
+.sidebar{
+  background:var(--navy-950);
+  color:#fff;
+  padding:22px 16px 18px;
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+.sidebar-brand{display:flex; align-items:center; gap:10px; padding:6px 8px 22px; font-family:var(--font-display); font-weight:700; font-size:18px;}
+.sidebar-brand .mark{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg, var(--indigo), #7C6CFB); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.sidebar-brand .mark svg{width:16px; height:16px;}
+.nav-group{margin-bottom:4px;}
+.nav-label{font-size:10.5px; text-transform:uppercase; letter-spacing:0.09em; color:rgba(255,255,255,0.32); padding:14px 10px 6px; font-weight:600;}
+.nav-item{
+  display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:10px; font-size:13.6px; font-weight:500;
+  color:rgba(255,255,255,0.68); position:relative; transition:background .15s, color .15s;
+}
+.nav-item svg{width:17px; height:17px; flex-shrink:0; opacity:0.85;}
+.nav-item:hover{background:rgba(255,255,255,0.06); color:#fff;}
+.nav-item.active{background:rgba(91,78,242,0.22); color:#fff;}
+.nav-item.active::before{content:""; position:absolute; left:-16px; top:8px; bottom:8px; width:3px; border-radius:3px; background:var(--indigo);}
+.nav-badge{margin-left:auto; background:var(--red); color:#fff; font-size:10px; font-weight:700; padding:1px 6px; border-radius:20px;}
+.sidebar-foot{margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08);}
+.security-mini{display:flex; align-items:center; gap:9px; padding:10px; border-radius:11px; background:rgba(21,154,107,0.14);}
+.security-mini .dotpulse{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(21,154,107,0.25);}
+.security-mini span{font-size:11.5px; color:rgba(255,255,255,0.75); font-weight:500;}
+.security-mini b{color:#fff; display:block; font-size:12.5px;}
+
+/* Main column */
+.main-col{display:grid; grid-template-columns:1fr 328px; align-items:start;}
+.content{padding:22px 28px 60px; min-width:0;}
+.rightbar{padding:22px 24px 40px 0; position:sticky; top:0; height:100vh; overflow-y:auto;}
+
+/* Topbar */
+.topbar{display:flex; align-items:center; gap:16px; margin-bottom:22px;}
+.searchbox{
+  flex:1; max-width:420px; display:flex; align-items:center; gap:9px; background:var(--surface);
+  border:1.5px solid var(--border); border-radius:11px; padding:9px 13px; color:var(--text-faint);
+}
+.searchbox svg{width:15px; height:15px; flex-shrink:0;}
+.searchbox input{border:none; outline:none; background:none; font-size:13.5px; width:100%; color:var(--text);}
+.topbar-right{display:flex; align-items:center; gap:14px; margin-left:auto;}
+.icon-btn{
+  width:38px; height:38px; border-radius:11px; background:var(--surface); border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center; position:relative; color:var(--text-muted);
+}
+.icon-btn svg{width:17px; height:17px;}
+.icon-btn .dot{position:absolute; top:7px; right:7px; width:8px; height:8px; border-radius:50%; background:var(--red); border:2px solid var(--surface);}
+.profile-chip{display:flex; align-items:center; gap:9px; background:var(--surface); border:1.5px solid var(--border); padding:5px 12px 5px 5px; border-radius:30px;}
+.avatar{width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,#7C6CFB,var(--indigo)); display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-display); font-weight:600; font-size:12.5px;}
+.profile-chip .who b{display:block; font-size:12.5px; line-height:1.2;}
+.profile-chip .who span{font-size:10.5px; color:var(--text-faint);}
+
+/* Section headings */
+.section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; gap:10px;}
+.section-head h3{font-family:var(--font-display); font-size:16.5px; font-weight:600;}
+.section-head .sub{font-size:12px; color:var(--text-faint); margin-top:2px;}
+.link-action{font-size:12.5px; font-weight:600; color:var(--indigo); display:flex; align-items:center; gap:4px;}
+.link-action svg{width:13px; height:13px;}
+
+.view{display:none;}
+.view.active{display:block; animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+
+/* Welcome / hero */
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(120deg, var(--navy-950) 0%, var(--navy-800) 62%, var(--indigo-600) 130%);
+  border-radius:var(--radius-lg); padding:30px 32px; color:#fff; margin-bottom:22px;
+}
+.hero-nodes{position:absolute; inset:0; opacity:0.5; pointer-events:none;}
+.hero-inner{position:relative; z-index:2; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;}
+.hero h1{font-family:var(--font-display); font-size:25px; font-weight:600;}
+.hero p{color:rgba(255,255,255,0.68); margin-top:6px; font-size:13.8px; max-width:420px; line-height:1.55;}
+.hero-meta{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+.hero-meta span{background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.14); padding:5px 11px; border-radius:20px; font-size:12px; font-weight:500;}
+.hero-stats{display:flex; gap:22px; flex-wrap:wrap;}
+.hero-stat{min-width:110px;}
+.hero-stat b{font-family:var(--font-display); font-size:26px; display:block;}
+.hero-stat span{font-size:11.5px; color:rgba(255,255,255,0.6);}
+
+/* Grid layout for dashboard */
+.dash-grid{display:grid; grid-template-columns:1fr; gap:22px;}
+
+/* Cards */
+.card{background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); padding:20px;}
+.card + .card{margin-top:18px;}
+
+/* Focus task list */
+.focus-list{display:flex; flex-direction:column; gap:10px;}
+.task-row{
+  display:flex; align-items:center; gap:14px; padding:13px 14px; border:1px solid var(--border-soft); border-radius:var(--radius-md); transition:border-color .15s, transform .15s;
+}
+.task-row:hover{border-color:var(--indigo); transform:translateY(-1px);}
+.priority-bar{width:4px; align-self:stretch; border-radius:4px; flex-shrink:0;}
+.priority-bar.p-urgent{background:var(--red);}
+.priority-bar.p-soon{background:var(--amber);}
+.priority-bar.p-later{background:#CBD0E8;}
+.priority-bar.p-done{background:var(--green);}
+.task-main{flex:1; min-width:0;}
+.task-main .subject-tag{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--indigo);}
+.task-main h4{font-size:14px; font-weight:600; margin-top:3px;}
+.task-main .meta{font-size:12px; color:var(--text-faint); margin-top:3px; display:flex; gap:10px; flex-wrap:wrap;}
+.task-main .meta b{color:var(--text-muted); font-weight:600;}
+.task-progress{width:110px; flex-shrink:0;}
+.progress-track{height:6px; background:var(--border-soft); border-radius:6px; overflow:hidden;}
+.progress-fill{height:100%; border-radius:6px; background:var(--indigo);}
+.progress-label{font-size:10.5px; color:var(--text-faint); margin-top:4px; text-align:right;}
+.status-pill{font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:20px; white-space:nowrap; flex-shrink:0;}
+.status-pill.overdue{background:var(--red-bg); color:var(--red);}
+.status-pill.today{background:var(--red-bg); color:var(--red);}
+.status-pill.soon{background:var(--amber-bg); color:var(--amber);}
+.status-pill.upcoming{background:var(--blue-bg); color:var(--blue);}
+.status-pill.done{background:var(--green-bg); color:var(--green);}
+.status-pill.progress{background:var(--indigo-50); color:var(--indigo);}
+
+/* Smart assistant */
+.assist-card{background:linear-gradient(135deg, var(--indigo-50), #F7F6FE); border:1px solid #E3DFFC;}
+.assist-card .section-head h3{display:flex; align-items:center; gap:8px;}
+.assist-card .spark{width:20px; height:20px; color:var(--indigo);}
+.rank-list{display:flex; flex-direction:column; gap:8px;}
+.rank-row{display:flex; align-items:center; gap:12px; background:var(--surface); border-radius:12px; padding:10px 12px; border:1px solid #E3DFFC;}
+.rank-num{width:24px; height:24px; border-radius:8px; background:var(--indigo); color:#fff; font-family:var(--font-mono); font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.rank-row .r-main{flex:1;}
+.rank-row .r-main b{font-size:13.5px; font-weight:600; display:block;}
+.rank-row .r-main span{font-size:11.5px; color:var(--text-faint);}
+
+/* Deadline cards horizontal */
+.deadline-scroller{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px;}
+.deadline-card{border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:14px; position:relative; overflow:hidden;}
+.deadline-card .urgency-flag{position:absolute; top:0; left:0; right:0; height:3px;}
+.deadline-card .urgency-flag.today{background:var(--red);}
+.deadline-card .urgency-flag.soon{background:var(--amber);}
+.deadline-card .urgency-flag.upcoming{background:var(--blue);}
+.deadline-card .urgency-flag.done{background:var(--green);}
+.deadline-card .subject-tag{font-size:10px; font-weight:700; text-transform:uppercase; color:var(--text-faint); letter-spacing:0.05em;}
+.deadline-card h4{font-size:13.6px; font-weight:600; margin-top:5px; line-height:1.35;}
+.deadline-card .teacher{font-size:11.5px; color:var(--text-faint); margin-top:4px;}
+.deadline-card .due{font-family:var(--font-mono); font-size:11.5px; margin-top:10px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;}
+
+/* Timetable */
+.tt-toggle{display:flex; background:var(--bg); border-radius:10px; padding:3px; gap:2px;}
+.tt-toggle button{padding:6px 14px; font-size:12.5px; font-weight:600; border:none; background:none; border-radius:8px; color:var(--text-muted);}
+.tt-toggle button.active{background:var(--surface); color:var(--navy-900); box-shadow:var(--shadow-sm);}
+.tt-table{width:100%; border-collapse:collapse;}
+.tt-table th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-faint); font-weight:600; padding:8px 10px; border-bottom:1px solid var(--border-soft);}
+.tt-table td{padding:11px 10px; font-size:13px; border-bottom:1px solid var(--border-soft); color:var(--text);}
+.tt-table tr.current-class td{background:var(--indigo-50);}
+.tt-table tr.current-class td:first-child{border-radius:10px 0 0 10px;}
+.tt-table tr.current-class td:last-child{border-radius:0 10px 10px 0;}
+.tt-time{font-family:var(--font-mono); font-weight:600; color:var(--text-muted);}
+.now-flag{background:var(--indigo); color:#fff; font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:10px; margin-left:8px;}
+.update-banner{display:flex; align-items:center; gap:10px; background:var(--amber-bg); color:var(--amber); border-radius:11px; padding:11px 14px; font-size:12.8px; font-weight:500; margin-bottom:14px;}
+.update-banner svg{width:16px; height:16px; flex-shrink:0;}
+.update-banner b{font-weight:700;}
+
+/* News */
+.news-cats{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.news-cats button{padding:6px 13px; border-radius:20px; border:1.5px solid var(--border); background:var(--surface); font-size:12px; font-weight:600; color:var(--text-muted);}
+.news-cats button.active{background:var(--navy-900); border-color:var(--navy-900); color:#fff;}
+.news-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px;}
+.news-card{border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; gap:8px;}
+.news-card.important{border-color:#F3C6C6; background:linear-gradient(180deg,#FEF6F6,var(--surface) 40%);}
+.news-top{display:flex; justify-content:space-between; align-items:center;}
+.cat-pill{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:3px 9px; border-radius:20px;}
+.cat-pill.important{background:var(--red); color:#fff;}
+.cat-pill.academic{background:var(--blue-bg); color:var(--blue);}
+.cat-pill.exams{background:var(--amber-bg); color:var(--amber);}
+.cat-pill.events{background:var(--green-bg); color:var(--green);}
+.cat-pill.clubs{background:var(--indigo-50); color:var(--indigo);}
+.cat-pill.admin{background:#EFEFF4; color:var(--text-muted);}
+.cat-pill.general{background:#EFEFF4; color:var(--text-muted);}
+.news-card h4{font-size:14.5px; font-weight:600; line-height:1.35;}
+.news-card p{font-size:12.5px; color:var(--text-muted); line-height:1.5;}
+.news-meta{font-size:11px; color:var(--text-faint); display:flex; justify-content:space-between; margin-top:auto; padding-top:8px;}
+.news-meta a{color:var(--indigo); font-weight:600;}
+
+/* Communities */
+.comm-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px;}
+.comm-card{border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:16px;}
+.comm-top{display:flex; align-items:center; gap:11px;}
+.comm-icon{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-display); font-weight:700; font-size:15px; flex-shrink:0;}
+.comm-card h4{font-size:14px; font-weight:600;}
+.comm-card .members{font-size:11.5px; color:var(--text-faint);}
+.comm-card .activity{font-size:12.5px; color:var(--text-muted); margin:10px 0 12px; line-height:1.5;}
+.comm-actions{display:flex; gap:8px;}
+.btn-sm{padding:7px 13px; border-radius:9px; font-size:12px; font-weight:600; border:1.5px solid var(--border);}
+.btn-sm.primary{background:var(--indigo); color:#fff; border-color:var(--indigo);}
+.btn-sm.ghost{background:var(--surface); color:var(--text-muted);}
+
+/* Right sidebar */
+.rb-card{background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-lg); padding:18px; margin-bottom:16px;}
+.rb-title{font-family:var(--font-display); font-size:13.5px; font-weight:600; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;}
+.notif-item{display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--border-soft);}
+.notif-item:last-child{border-bottom:none; padding-bottom:0;}
+.notif-dot{width:8px; height:8px; border-radius:50%; margin-top:5px; flex-shrink:0;}
+.notif-dot.red{background:var(--red);}
+.notif-dot.amber{background:var(--amber);}
+.notif-dot.blue{background:var(--blue);}
+.notif-item p{font-size:12.5px; line-height:1.5;}
+.notif-item p b{font-weight:600;}
+.notif-item span.time{font-size:10.5px; color:var(--text-faint); display:block; margin-top:3px;}
+
+.event-item{display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--border-soft);}
+.event-item:last-child{border-bottom:none;}
+.event-date{width:38px; height:38px; border-radius:10px; background:var(--indigo-50); color:var(--indigo); display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0;}
+.event-date b{font-size:13px; font-weight:700; line-height:1;}
+.event-date span{font-size:8.5px; text-transform:uppercase; font-weight:600;}
+.event-item h5{font-size:12.5px; font-weight:600;}
+.event-item p{font-size:11px; color:var(--text-faint); margin-top:2px;}
+
+.security-card{background:linear-gradient(150deg, var(--navy-950), var(--navy-800)); color:#fff;}
+.security-card .rb-title{color:#fff;}
+.sec-status{display:flex; align-items:center; gap:9px; margin-bottom:14px;}
+.sec-status .ring{width:34px; height:34px; flex-shrink:0;}
+.sec-status b{font-size:14px; display:block;}
+.sec-status span{font-size:11px; color:rgba(255,255,255,0.55);}
+.sec-list{display:flex; flex-direction:column; gap:9px;}
+.sec-list li{display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(255,255,255,0.72);}
+.sec-list svg{width:14px; height:14px; color:var(--green); flex-shrink:0;}
+
+/* Generic list page layout */
+.filter-bar{display:flex; gap:10px; align-items:center; margin-bottom:16px; flex-wrap:wrap;}
+.chip-filter{padding:6px 13px; border-radius:20px; border:1.5px solid var(--border); background:var(--surface); font-size:12px; font-weight:600; color:var(--text-muted);}
+.chip-filter.active{background:var(--indigo); border-color:var(--indigo); color:#fff;}
+.tabs-row{display:flex; gap:4px; background:var(--bg); padding:4px; border-radius:11px; width:fit-content; margin-bottom:18px;}
+.tabs-row button{padding:8px 16px; border:none; background:none; border-radius:8px; font-size:12.8px; font-weight:600; color:var(--text-muted);}
+.tabs-row button.active{background:var(--surface); color:var(--navy-900); box-shadow:var(--shadow-sm);}
+
+/* Subjects grid */
+.subject-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+.subject-card{border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:16px; position:relative; overflow:hidden;}
+.subject-card .accent{position:absolute; top:0; left:0; width:4px; bottom:0;}
+.subject-card h4{font-size:14.5px; font-weight:600;}
+.subject-card .teacher{font-size:12px; color:var(--text-faint); margin-top:3px;}
+.subject-card .stats{display:flex; gap:14px; margin-top:12px;}
+.subject-card .stats div b{font-family:var(--font-display); font-size:16px; display:block;}
+.subject-card .stats div span{font-size:10px; color:var(--text-faint); text-transform:uppercase;}
+
+/* Portal */
+.portal-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.info-row{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border-soft); font-size:13px;}
+.info-row span{color:var(--text-faint);}
+.info-row b{font-weight:600;}
+.grade-bar-row{display:flex; align-items:center; gap:10px; padding:8px 0;}
+.grade-bar-row .lbl{width:110px; font-size:12.5px; font-weight:600; flex-shrink:0;}
+.grade-bar-row .track{flex:1; height:8px; background:var(--border-soft); border-radius:6px; overflow:hidden;}
+.grade-bar-row .fill{height:100%; border-radius:6px; background:var(--green);}
+.grade-bar-row .val{width:36px; text-align:right; font-family:var(--font-mono); font-size:12px; font-weight:600; flex-shrink:0;}
+.doc-row{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border-soft);}
+.doc-row:last-child{border-bottom:none;}
+.doc-icon{width:34px; height:34px; border-radius:9px; background:var(--indigo-50); color:var(--indigo); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-icon svg{width:16px; height:16px;}
+.doc-row .fname{font-size:13px; font-weight:600;}
+.doc-row .fmeta{font-size:11px; color:var(--text-faint);}
+
+/* Full notifications list */
+.notif-full{display:flex; gap:13px; padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-soft); margin-bottom:10px;}
+.notif-full .ic{width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.notif-full .ic svg{width:17px; height:17px;}
+.notif-full h5{font-size:13.5px; font-weight:600;}
+.notif-full p{font-size:12.5px; color:var(--text-muted); margin-top:3px; line-height:1.5;}
+.notif-full span.time{font-size:11px; color:var(--text-faint); margin-top:5px; display:block;}
+
+/* Settings/security page */
+.toggle-row{display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--border-soft);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-row h5{font-size:13.5px; font-weight:600;}
+.toggle-row p{font-size:12px; color:var(--text-faint); margin-top:2px;}
+.switch{width:40px; height:22px; border-radius:20px; background:var(--border); position:relative; flex-shrink:0; transition:background .15s;}
+.switch.on{background:var(--green);}
+.switch .knob{width:16px; height:16px; border-radius:50%; background:#fff; position:absolute; top:3px; left:3px; transition:left .15s; box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.switch.on .knob{left:21px;}
+.role-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:20px; background:var(--indigo-50); color:var(--indigo); font-size:12px; font-weight:600;}
+.access-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px;}
+.access-col h6{font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-faint); margin-bottom:8px; font-weight:700;}
+.access-col ul li{font-size:12.5px; color:var(--text-muted); padding:4px 0; display:flex; align-items:center; gap:7px;}
+.access-col ul li svg{width:13px; height:13px; color:var(--green); flex-shrink:0;}
+.access-col.dim{opacity:0.4;}
+
+/* Empty helper */
+.empty-note{font-size:12.5px; color:var(--text-faint); padding:20px 0; text-align:center;}
+
+/* ============ FUNCTIONAL LAYER: role-gated controls, task actions, modal, users ============ */
+.role-hidden{display:none !important;}
+.btn-primary{padding:9px 16px; border-radius:10px; border:none; background:var(--indigo); color:#fff; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px;}
+.btn-primary svg{width:14px; height:14px;}
+.btn-primary:hover{background:var(--indigo-600);}
+.task-actions{display:flex; gap:6px; align-items:center; flex-shrink:0;}
+.icon-mini{width:30px; height:30px; border-radius:8px; border:1.5px solid var(--border); background:var(--surface); display:flex; align-items:center; justify-content:center; color:var(--text-muted);}
+.icon-mini svg{width:14px; height:14px;}
+.icon-mini:hover{border-color:var(--indigo); color:var(--indigo);}
+.icon-mini.danger:hover{border-color:var(--red); color:var(--red);}
+.status-select{font-size:11.5px; font-weight:600; border:1.5px solid var(--border); border-radius:8px; padding:5px 8px; background:var(--surface); color:var(--text); flex-shrink:0;}
+.progress-slider{width:100px; accent-color:var(--indigo); flex-shrink:0;}
+.created-by{font-size:10px; color:var(--text-faint); margin-left:6px;}
+
+/* Modal */
+.modal-overlay{display:none; position:fixed; inset:0; background:rgba(10,15,38,0.55); z-index:200; align-items:center; justify-content:center; padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--surface); border-radius:18px; padding:26px; width:100%; max-width:460px; box-shadow:var(--shadow-lg); max-height:90vh; overflow-y:auto;}
+.modal-box h3{font-family:var(--font-display); font-size:17px; font-weight:600; margin-bottom:4px;}
+.modal-box .sub{font-size:12.5px; color:var(--text-faint); margin-bottom:18px;}
+.modal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.modal-field{margin-top:12px;}
+.modal-field label{font-size:12px; font-weight:600; display:block; margin-bottom:5px;}
+.modal-field input, .modal-field select, .modal-field textarea{
+  width:100%; padding:9px 11px; border:1.5px solid var(--border); border-radius:10px; font-size:13px; background:#fcfcfe; color:var(--text);
+}
+.modal-field textarea{resize:vertical; min-height:60px; font-family:inherit;}
+.modal-actions{display:flex; gap:10px; margin-top:20px;}
+.modal-actions button{flex:1; padding:10px; border-radius:10px; font-size:13px; font-weight:600; border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted);}
+.modal-actions .save-btn{background:var(--indigo); border-color:var(--indigo); color:#fff;}
+
+/* Toast */
+.toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--navy-950); color:#fff; padding:11px 20px; border-radius:12px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); z-index:300; opacity:0; pointer-events:none; transition:all .25s;}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* Role switcher (demo convenience) */
+.role-switcher{position:relative;}
+.role-switcher-btn{display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--text-faint); background:none; border:none; padding:0;}
+.role-switcher-menu{display:none; position:absolute; right:0; top:100%; margin-top:6px; background:var(--surface); border:1px solid var(--border); border-radius:11px; box-shadow:var(--shadow-md); overflow:hidden; z-index:60; min-width:150px;}
+.role-switcher-menu.open{display:block;}
+.role-switcher-menu button{width:100%; text-align:left; padding:9px 13px; font-size:12.5px; font-weight:500; background:none; border:none; color:var(--text);}
+.role-switcher-menu button:hover{background:var(--bg);}
+.role-switcher-menu button.current{color:var(--indigo); font-weight:700;}
+
+/* User management table (Admin) */
+.users-table{width:100%; border-collapse:collapse;}
+.users-table th{text-align:left; font-size:11px; text-transform:uppercase; color:var(--text-faint); padding:8px 10px; border-bottom:1px solid var(--border-soft);}
+.users-table td{padding:10px; font-size:13px; border-bottom:1px solid var(--border-soft);}
+.users-table select{font-size:12px; font-weight:600; border:1.5px solid var(--border); border-radius:8px; padding:5px 8px; background:var(--surface);}
+.admin-only-note{font-size:12px; color:var(--text-faint); padding:16px; text-align:center; border:1.5px dashed var(--border); border-radius:12px;}
+
+/* Mobile bottom bar */
+.mobile-bar{display:none;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1180px){
+  #app.visible{grid-template-columns:88px 1fr;}
+  .sidebar{padding:20px 10px 16px; align-items:center;}
+  .sidebar-brand{justify-content:center; padding:6px 0 20px;}
+  .sidebar-brand span.wordmark{display:none;}
+  .nav-label{display:none;}
+  .nav-item span.label{display:none;}
+  .nav-item{justify-content:center; padding:11px;}
+  .nav-item.active::before{left:-10px;}
+  .nav-badge{position:absolute; top:2px; right:2px; margin:0;}
+  .security-mini span.txt{display:none;}
+  .main-col{grid-template-columns:1fr 300px;}
+}
+@media (max-width:980px){
+  .main-col{grid-template-columns:1fr;}
+  .rightbar{position:static; height:auto; padding:0 28px 30px;}
+  .portal-grid{grid-template-columns:1fr;}
+  .access-grid{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .login-wrap{grid-template-columns:1fr;}
+  .login-visual{display:none;}
+  #app.visible{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .content{padding:16px 16px 90px;}
+  .rightbar{padding:0 16px 30px;}
+  .mobile-bar{
+    display:flex; position:fixed; bottom:0; left:0; right:0; background:var(--navy-950);
+    padding:9px 6px calc(9px + env(safe-area-inset-bottom)); justify-content:space-around; z-index:50;
+    box-shadow:0 -4px 20px rgba(0,0,0,0.15);
+  }
+  .mobile-bar button{display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none; color:rgba(255,255,255,0.5); font-size:9.5px; font-weight:600;}
+  .mobile-bar button svg{width:19px; height:19px;}
+  .mobile-bar button.active{color:#fff;}
+  .hero{padding:22px;}
+  .hero-inner{flex-direction:column;}
+  .deadline-scroller{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+  .topbar{flex-wrap:wrap;}
+  .searchbox{order:3; max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="login-screen">
+  <svg class="grain-nodes" viewBox="0 0 800 600"><g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+    <line x1="40" y1="60" x2="180" y2="140"/><line x1="180" y1="140" x2="120" y2="260"/><line x1="180" y1="140" x2="320" y2="90"/>
+    <line x1="620" y1="480" x2="700" y2="400"/><line x1="700" y1="400" x2="760" y2="500"/><line x1="620" y1="480" x2="540" y2="540"/>
+  </g><g fill="rgba(255,255,255,0.16)">
+    <circle cx="40" cy="60" r="3"/><circle cx="180" cy="140" r="4"/><circle cx="120" cy="260" r="3"/><circle cx="320" cy="90" r="3"/>
+    <circle cx="620" cy="480" r="3"/><circle cx="700" cy="400" r="4"/><circle cx="760" cy="500" r="3"/><circle cx="540" cy="540" r="3"/>
+  </g></svg>
+
+  <div class="login-wrap">
+    <div class="login-visual">
+      <svg class="constellation" viewBox="0 0 460 560" fill="none">
+        <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+          <line x1="60" y1="90" x2="180" y2="60"/><line x1="180" y1="60" x2="300" y2="120"/>
+          <line x1="300" y1="120" x2="260" y2="230"/><line x1="260" y1="230" x2="120" y2="260"/>
+          <line x1="120" y1="260" x2="60" y2="90"/><line x1="260" y1="230" x2="360" y2="300"/>
+          <line x1="360" y1="300" x2="300" y2="420"/><line x1="300" y1="420" x2="150" y2="440"/>
+          <line x1="150" y1="440" x2="90" y2="380"/><line x1="90" y1="380" x2="120" y2="260"/>
+        </g>
+        <g fill="#fff" opacity="0.9">
+          <circle cx="60" cy="90" r="3.5"/><circle cx="180" cy="60" r="3"/><circle cx="300" cy="120" r="4"/>
+          <circle cx="260" cy="230" r="3.5"/><circle cx="120" cy="260" r="3"/><circle cx="360" cy="300" r="3.5"/>
+          <circle cx="300" cy="420" r="3"/><circle cx="150" cy="440" r="4"/><circle cx="90" cy="380" r="3"/>
+        </g>
+      </svg>
+      <div class="brand"><span class="dot"></span> StudentSync</div>
+      <div>
+        <h2>Everything about your school day, finally in one place.</h2>
+        <p class="tag">Tasks, timetable, deadlines, school news and communities — organized so nothing slips through.</p>
+      </div>
+      <div class="login-stats">
+        <div><b>1</b><span>place to check</span></div>
+        <div><b>0</b><span>missed deadlines</span></div>
+        <div><b>24/7</b><span>synced schedule</span></div>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="eyebrow">Secure sign in</div>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to see what needs your attention today.</p>
+
+      <div class="role-toggle">
+        <button class="active" data-role="Student">Student</button>
+        <button data-role="Teacher">Teacher</button>
+        <button data-role="Administrator">Administrator</button>
+      </div>
+
+      <div class="field">
+        <label for="email">School email or username</label>
+        <input id="email" type="text" value="alex.karim@studentsync.school" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <div class="input-row">
+          <input id="pw" type="password" value="••••••••••••">
+          <button type="button" class="pw-toggle" id="pwToggle">Show</button>
+        </div>
+      </div>
+
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        This connection is encrypted. We'll never ask for your password by email.
+      </div>
+
+      <button class="btn-primary-lg" id="loginBtn">Sign in securely</button>
+      <p class="login-foot">Protected by two-factor authentication · <a href="#" style="color:var(--indigo); font-weight:600;">Need help?</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></div>
+      <span class="wordmark">StudentSync</span>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <div class="nav-label">Overview</div>
+        <a class="nav-item active" data-target="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="label">Dashboard</span></a>
+        <a class="nav-item" data-target="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="label">My Tasks</span><span class="nav-badge" id="taskBadge">3</span></a>
+        <a class="nav-item" data-target="timetable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg><span class="label">Timetable</span></a>
+        <a class="nav-item" data-target="subjects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span class="label">Subjects</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">School</div>
+        <a class="nav-item" data-target="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v5h5M4 13h6M4 17h6M4 21h6"/></svg><span class="label">School News</span></a>
+        <a class="nav-item" data-target="communities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><circle cx="18" cy="7.5" r="3"/><path d="M22 21v-1.5a3.5 3.5 0 0 0-2.5-3.36"/></svg><span class="label">Communities</span></a>
+        <a class="nav-item" data-target="resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h7"/></svg><span class="label">Resources</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">You</div>
+        <a class="nav-item" data-target="portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="label">Student Portal</span></a>
+        <a class="nav-item" data-target="notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="label">Notifications</span><span class="nav-badge">5</span></a>
+        <a class="nav-item" data-target="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg><span class="label">Profile & Security</span></a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="security-mini">
+        <span class="dotpulse"></span>
+        <span class="txt"><b>Account secure</b>2FA active · session encrypted</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <div class="main-col">
+    <div class="content">
+      <div class="topbar">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search assignments, subjects, people…">
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+          <div class="role-switcher">
+            <div class="profile-chip" id="profileChipBtn" style="cursor:pointer;">
+              <div class="avatar" id="avatarInitials">AK</div>
+              <div class="who"><b id="profileName">Alex Karim</b><span id="roleLabel">Student · Grade 11</span></div>
+            </div>
+            <div class="role-switcher-menu" id="roleMenu">
+              <button data-switch-role="Student" class="current">View as Student</button>
+              <button data-switch-role="Teacher">View as Teacher</button>
+              <button data-switch-role="Administrator">View as Administrator</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== DASHBOARD VIEW ===================== -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <svg class="hero-nodes" viewBox="0 0 900 240" preserveAspectRatio="none">
+            <g stroke="rgba(255,255,255,0.14)" stroke-width="1">
+              <line x1="620" y1="30" x2="720" y2="70"/><line x1="720" y1="70" x2="800" y2="30"/>
+              <line x1="720" y1="70" x2="700" y2="160"/><line x1="700" y1="160" x2="800" y2="200"/>
+              <line x1="700" y1="160" x2="600" y2="190"/>
+            </g>
+            <g fill="rgba(255,255,255,0.35)">
+              <circle cx="620" cy="30" r="3"/><circle cx="720" cy="70" r="4"/><circle cx="800" cy="30" r="3"/>
+              <circle cx="700" cy="160" r="3.5"/><circle cx="800" cy="200" r="3"/><circle cx="600" cy="190" r="3"/>
+            </g>
+          </svg>
+          <div class="hero-inner">
+            <div>
+              <h1>Good morning, Alex 👋</h1>
+              <p>Here's everything you need to stay on track today — nothing scattered, nothing missed.</p>
+              <div class="hero-meta">
+                <span id="heroDate">Thursday, Aug 27</span>
+                <span>Day 4 of 5 — School Week 32</span>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><b>3</b><span>tasks remaining</span></div>
+              <div class="hero-stat"><b id="hoursLeft">4h</b><span>to next deadline</span></div>
+              <div class="hero-stat"><b>87%</b><span>attendance this term</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+
+          <!-- Today's Focus -->
+          <div class="card">
+            <div class="section-head">
+              <div><h3>Today's Focus</h3><div class="sub">3 tasks need your attention</div></div>
+              <a class="link-action" data-goto="tasks">View all tasks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <div class="focus-list" id="dashFocusList">
+              <div class="empty-note">Loading…</div>
+            </div>
+          </div>
+
+          <!-- Smart Assistant -->
+          <div class="card assist-card">
+            <div class="section-head">
+              <h3><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>What Needs My Attention?</h3>
+              <div class="sub" style="margin-left:auto;">Ranked by deadline, priority &amp; progress</div>
+            </div>
+            <div class="rank-list">
+              <div class="rank-row"><div class="rank-num">1</div><div class="r-main"><b>Mathematics Worksheet</b><span>Due in 4 hours · 40% complete</span></div><span class="status-pill today">Today</span></div>
+              <div class="rank-row"><div class="rank-num">2</div><div class="r-main"><b>Physics Assignment</b><span>Due tomorrow · 70% complete</span></div><span class="status-pill soon">Soon</span></div>
+              <div class="rank-row"><div class="rank-num">3</div><div class="r-main"><b>English Presentation</b><span>Due Friday · Not started</span></div><span class="status-pill upcoming">Upcoming</span></div>
+            </div>
+          </div>
+
+          <!-- Upcoming Deadlines -->
+          <div class="card">
+            <div class="section-head">
+              <div><h3>Upcoming Deadlines</h3><div class="sub">Next 7 days across all subjects</div></div>
+              <a class="link-action" data-goto="tasks">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <div class="deadline-scroller" id="dashDeadlines">
+              <div class="empty-note">Loading…</div>
+            </div>
+          </div>
+
+          <!-- Timetable -->
+          <div class="card">
+            <div class="section-head">
+              <div><h3>Today's Timetable</h3><div class="sub">Thursday · Grade 11-B</div></div>
+              <div class="tt-toggle"><button class="active" data-tt="today">Today</button><button data-tt="week">Week</button></div>
+            </div>
+            <div class="update-banner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+              <span><b>Timetable Update:</b> Physics moved from Lab 2 → Lab 3, effective today.</span>
+            </div>
+            <table class="tt-table">
+              <thead><tr><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead>
+              <tbody>
+                <tr><td class="tt-time">08:00</td><td>Mathematics</td><td>Mr. Ahmed Nasser</td><td>204</td></tr>
+                <tr class="current-class"><td class="tt-time">09:00</td><td>Physics <span class="now-flag">NOW</span></td><td>Ms. Sara Younis</td><td>Lab 3</td></tr>
+                <tr><td class="tt-time">10:00</td><td>English</td><td>Mr. Omar Fathy</td><td>105</td></tr>
+                <tr><td class="tt-time">11:00</td><td>Chemistry</td><td>Dr. Layla Hassan</td><td>Lab 1</td></tr>
+                <tr><td class="tt-time">12:30</td><td>History</td><td>Ms. Nourhan Adel</td><td>112</td></tr>
+                <tr><td class="tt-time">13:30</td><td>Physical Education</td><td>Coach Mostafa</td><td>Field</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- School News -->
+          <div class="card">
+            <div class="section-head">
+              <div><h3>School News</h3><div class="sub">Latest announcements</div></div>
+              <a class="link-action" data-goto="news">All news <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <div class="news-grid">
+              <div class="news-card important">
+                <div class="news-top"><span class="cat-pill important">Important</span></div>
+                <h4>Final Exam Schedule Updated</h4>
+                <p>Check the revised schedule before Thursday — two subjects have moved rooms.</p>
+                <div class="news-meta"><span>Aug 25 · Academic Office</span><a href="#" data-goto="news">Read more</a></div>
+              </div>
+              <div class="news-card">
+                <div class="news-top"><span class="cat-pill events">Events</span></div>
+                <h4>Annual Science Fair Registration Open</h4>
+                <p>Teams of up to 3 students can register through the Resources page until Sept 5.</p>
+                <div class="news-meta"><span>Aug 24 · Science Dept.</span><a href="#" data-goto="news">Read more</a></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Communities -->
+          <div class="card">
+            <div class="section-head">
+              <div><h3>Communities</h3><div class="sub">Where your classes are active</div></div>
+              <a class="link-action" data-goto="communities">Browse all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <div class="comm-grid">
+              <div class="comm-card">
+                <div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#5B4EF2,#7C6CFB);">CS</div><div><h4>Computer Science Club</h4><div class="members">128 members</div></div></div>
+                <div class="activity">New robotics competition announced — sign-ups close Sunday.</div>
+                <div class="comm-actions"><button class="btn-sm primary">Open</button></div>
+              </div>
+              <div class="comm-card">
+                <div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#2E6BE6,#5B9AF2);">PH</div><div><h4>Physics Study Group</h4><div class="members">42 members</div></div></div>
+                <div class="activity">Revision session posted for Friday, 3:30 PM in Lab 3.</div>
+                <div class="comm-actions"><button class="btn-sm primary">Open</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================== TASKS VIEW ===================== -->
+      <section class="view" id="view-tasks">
+        <div class="section-head">
+          <div><h3>My Tasks</h3><div class="sub" id="tasksSub">Every assignment, homework and project in one list</div></div>
+          <button class="btn-primary" data-role-only="Teacher,Administrator" id="newTaskBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            New Task
+          </button>
+        </div>
+        <div class="filter-bar" id="taskFilterBar">
+          <button class="chip-filter active" data-filter="all">All</button>
+          <button class="chip-filter" data-filter="Not Started">Not started</button>
+          <button class="chip-filter" data-filter="In Progress">In progress</button>
+          <button class="chip-filter" data-filter="Completed">Completed</button>
+          <button class="chip-filter" data-filter="Overdue">Overdue</button>
+        </div>
+        <div class="card">
+          <div class="focus-list" id="tasksFullList">
+            <div class="empty-note">Loading tasks…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TIMETABLE VIEW ===================== -->
+      <section class="view" id="view-timetable">
+        <div class="section-head">
+          <div><h3>Timetable</h3><div class="sub">Grade 11-B · Term 1</div></div>
+          <div class="tt-toggle"><button class="active">Today</button><button>Week</button></div>
+        </div>
+        <div class="update-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+          <span><b>Timetable Update:</b> Physics moved from Lab 2 → Lab 3, effective today.</span>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <table class="tt-table">
+            <thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead>
+            <tbody>
+              <tr><td class="tt-time">08:00</td><td>Mathematics</td><td>Chemistry</td><td>Mathematics</td><td>Mathematics</td><td>English</td></tr>
+              <tr class="current-class"><td class="tt-time">09:00</td><td>Physics</td><td>English</td><td>Biology</td><td>Physics <span class="now-flag">NOW</span></td><td>Mathematics</td></tr>
+              <tr><td class="tt-time">10:00</td><td>English</td><td>Physics</td><td>Chemistry</td><td>English</td><td>Physics</td></tr>
+              <tr><td class="tt-time">11:00</td><td>Chemistry</td><td>Mathematics</td><td>English</td><td>Chemistry</td><td>History</td></tr>
+              <tr><td class="tt-time">12:30</td><td>History</td><td>Biology</td><td>History</td><td>History</td><td>Art</td></tr>
+              <tr><td class="tt-time">13:30</td><td>Art</td><td>P.E.</td><td>P.E.</td><td>P.E.</td><td>Assembly</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== SUBJECTS VIEW ===================== -->
+      <section class="view" id="view-subjects">
+        <div class="section-head"><div><h3>Subjects</h3><div class="sub">6 subjects this term</div></div></div>
+        <div class="subject-grid">
+          <div class="subject-card"><div class="accent" style="background:var(--indigo);"></div><h4>Mathematics</h4><div class="teacher">Mr. Ahmed Nasser · Room 204</div><div class="stats"><div><b>92%</b><span>Average</span></div><div><b>2</b><span>Open tasks</span></div></div></div>
+          <div class="subject-card"><div class="accent" style="background:var(--blue);"></div><h4>Physics</h4><div class="teacher">Ms. Sara Younis · Lab 3</div><div class="stats"><div><b>88%</b><span>Average</span></div><div><b>1</b><span>Open tasks</span></div></div></div>
+          <div class="subject-card"><div class="accent" style="background:var(--green);"></div><h4>Chemistry</h4><div class="teacher">Dr. Layla Hassan · Lab 1</div><div class="stats"><div><b>85%</b><span>Average</span></div><div><b>1</b><span>Open tasks</span></div></div></div>
+          <div class="subject-card"><div class="accent" style="background:var(--amber);"></div><h4>Biology</h4><div class="teacher">Dr. Mona Fahmy · Room 118</div><div class="stats"><div><b>79%</b><span>Average</span></div><div><b>1</b><span>Open tasks</span></div></div></div>
+          <div class="subject-card"><div class="accent" style="background:#8B5CF6;"></div><h4>English</h4><div class="teacher">Mr. Omar Fathy · Room 105</div><div class="stats"><div><b>90%</b><span>Average</span></div><div><b>1</b><span>Open tasks</span></div></div></div>
+          <div class="subject-card"><div class="accent" style="background:var(--red);"></div><h4>History</h4><div class="teacher">Ms. Nourhan Adel · Room 112</div><div class="stats"><div><b>94%</b><span>Average</span></div><div><b>0</b><span>Open tasks</span></div></div></div>
+        </div>
+      </section>
+
+      <!-- ===================== NEWS VIEW ===================== -->
+      <section class="view" id="view-news">
+        <div class="section-head"><div><h3>School News</h3><div class="sub">Announcements &amp; updates from the school</div></div></div>
+        <div class="news-cats">
+          <button class="active">All</button><button>Important</button><button>Academic</button><button>Exams</button><button>Events</button><button>Clubs</button><button>Administration</button>
+        </div>
+        <div class="news-grid">
+          <div class="news-card important"><div class="news-top"><span class="cat-pill important">Important</span></div><h4>Final Exam Schedule Updated</h4><p>Check the revised schedule before Thursday — two subjects have moved rooms.</p><div class="news-meta"><span>Aug 25 · Academic Office</span><a href="#">Read more</a></div></div>
+          <div class="news-card"><div class="news-top"><span class="cat-pill events">Events</span></div><h4>Annual Science Fair Registration Open</h4><p>Teams of up to 3 students can register through the Resources page until Sept 5.</p><div class="news-meta"><span>Aug 24 · Science Dept.</span><a href="#">Read more</a></div></div>
+          <div class="news-card"><div class="news-top"><span class="cat-pill exams">Exams</span></div><h4>Mock Exam Results Released</h4><p>Results for the Term 1 mock exams are now visible in your Student Portal.</p><div class="news-meta"><span>Aug 23 · Examinations Office</span><a href="#">Read more</a></div></div>
+          <div class="news-card"><div class="news-top"><span class="cat-pill clubs">Clubs</span></div><h4>Robotics Club Recruiting New Members</h4><p>Info session Friday at lunch in Lab 3 — no experience required.</p><div class="news-meta"><span>Aug 22 · CS Club</span><a href="#">Read more</a></div></div>
+          <div class="news-card"><div class="news-top"><span class="cat-pill academic">Academic</span></div><h4>New Study Hall Hours Announced</h4><p>The library will now stay open until 6:00 PM on weekdays.</p><div class="news-meta"><span>Aug 21 · Administration</span><a href="#">Read more</a></div></div>
+          <div class="news-card"><div class="news-top"><span class="cat-pill admin">Administration</span></div><h4>Uniform Policy Reminder</h4><p>Please review the updated dress code ahead of the new term.</p><div class="news-meta"><span>Aug 20 · Administration</span><a href="#">Read more</a></div></div>
+        </div>
+      </section>
+
+      <!-- ===================== COMMUNITIES VIEW ===================== -->
+      <section class="view" id="view-communities">
+        <div class="section-head"><div><h3>Communities</h3><div class="sub">Clubs, study groups and class discussions</div></div></div>
+        <div class="filter-bar">
+          <button class="chip-filter active">All</button><button class="chip-filter">My communities</button><button class="chip-filter">Clubs</button><button class="chip-filter">Study groups</button><button class="chip-filter">Subjects</button>
+        </div>
+        <div class="comm-grid">
+          <div class="comm-card"><div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#5B4EF2,#7C6CFB);">CS</div><div><h4>Computer Science Club</h4><div class="members">128 members</div></div></div><div class="activity">New robotics competition announced — sign-ups close Sunday.</div><div class="comm-actions"><button class="btn-sm primary">Open</button><button class="btn-sm ghost">Join</button></div></div>
+          <div class="comm-card"><div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#2E6BE6,#5B9AF2);">PH</div><div><h4>Physics Study Group</h4><div class="members">42 members</div></div></div><div class="activity">Revision session posted for Friday, 3:30 PM in Lab 3.</div><div class="comm-actions"><button class="btn-sm primary">Open</button><button class="btn-sm ghost">Join</button></div></div>
+          <div class="comm-card"><div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#159A6B,#3FBE8E);">DB</div><div><h4>Debate Club</h4><div class="members">65 members</div></div></div><div class="activity">Inter-school debate finals moved to Oct 3.</div><div class="comm-actions"><button class="btn-sm primary">Open</button><button class="btn-sm ghost">Join</button></div></div>
+          <div class="comm-card"><div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#B8790A,#E5A93B);">MA</div><div><h4>Math Olympiad Team</h4><div class="members">18 members</div></div></div><div class="activity">Practice set 4 posted — due before next session.</div><div class="comm-actions"><button class="btn-sm primary">Open</button><button class="btn-sm ghost">Join</button></div></div>
+          <div class="comm-card"><div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#D6303C,#EF6B75);">AR</div><div><h4>Art &amp; Design Society</h4><div class="members">54 members</div></div></div><div class="activity">Gallery submissions open until end of month.</div><div class="comm-actions"><button class="btn-sm primary">Open</button><button class="btn-sm ghost">Join</button></div></div>
+          <div class="comm-card"><div class="comm-top"><div class="comm-icon" style="background:linear-gradient(135deg,#6C7189,#9498AC);">11B</div><div><h4>Grade 11-B Class Group</h4><div class="members">31 members</div></div></div><div class="activity">Reminder: field trip permission slips due Monday.</div><div class="comm-actions"><button class="btn-sm primary">Open</button><button class="btn-sm ghost">Join</button></div></div>
+        </div>
+      </section>
+
+      <!-- ===================== RESOURCES VIEW ===================== -->
+      <section class="view" id="view-resources">
+        <div class="section-head"><div><h3>Resources</h3><div class="sub">Learning materials, documents and past papers</div></div></div>
+        <div class="tabs-row"><button class="active">All files</button><button>Study materials</button><button>School documents</button><button>Past papers</button></div>
+        <div class="card">
+          <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">Physics — Motion &amp; Forces (Lecture Notes)</div><div class="fmeta">Ms. Sara Younis · Added Aug 20 · PDF, 2.4 MB</div></div><button class="btn-sm ghost">Download</button></div>
+          <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">Mathematics — Quadratics Practice Set</div><div class="fmeta">Mr. Ahmed Nasser · Added Aug 19 · PDF, 890 KB</div></div><button class="btn-sm ghost">Download</button></div>
+          <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">Term 1 Exam Timetable (Revised)</div><div class="fmeta">Academic Office · Added Aug 25 · PDF, 310 KB</div></div><button class="btn-sm ghost">Download</button></div>
+          <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">Chemistry — Titration Lab Guide</div><div class="fmeta">Dr. Layla Hassan · Added Aug 18 · PDF, 1.1 MB</div></div><button class="btn-sm ghost">Download</button></div>
+          <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">History — WWI Essay Rubric</div><div class="fmeta">Ms. Nourhan Adel · Added Aug 15 · PDF, 220 KB</div></div><button class="btn-sm ghost">Download</button></div>
+        </div>
+      </section>
+
+      <!-- ===================== PORTAL VIEW ===================== -->
+      <section class="view" id="view-portal">
+        <div class="section-head"><div><h3>Student Portal</h3><div class="sub">Your personal academic control center</div></div></div>
+        <div class="portal-grid">
+          <div class="card">
+            <div class="section-head"><h3 style="font-size:14.5px;">Personal Information</h3></div>
+            <div class="info-row"><span>Full name</span><b>Alex Karim</b></div>
+            <div class="info-row"><span>Student ID</span><b style="font-family:var(--font-mono);">STU-20481</b></div>
+            <div class="info-row"><span>Grade</span><b>Grade 11</b></div>
+            <div class="info-row"><span>Class</span><b>11-B</b></div>
+            <div class="info-row"><span>School</span><b>Nile Ridge International School</b></div>
+            <div class="info-row"><span>Homeroom teacher</span><b>Ms. Nourhan Adel</b></div>
+          </div>
+          <div class="card">
+            <div class="section-head"><h3 style="font-size:14.5px;">Attendance</h3></div>
+            <div class="info-row"><span>This term</span><b style="color:var(--green);">87% present</b></div>
+            <div class="info-row"><span>Days present</span><b>52 / 60</b></div>
+            <div class="info-row"><span>Days absent</span><b>5</b></div>
+            <div class="info-row"><span>Late arrivals</span><b>3</b></div>
+          </div>
+          <div class="card" style="grid-column:1 / -1;">
+            <div class="section-head"><h3 style="font-size:14.5px;">Academic Progress</h3></div>
+            <div class="grade-bar-row"><span class="lbl">Mathematics</span><div class="track"><div class="fill" style="width:92%;"></div></div><span class="val">92%</span></div>
+            <div class="grade-bar-row"><span class="lbl">Physics</span><div class="track"><div class="fill" style="width:88%;"></div></div><span class="val">88%</span></div>
+            <div class="grade-bar-row"><span class="lbl">Chemistry</span><div class="track"><div class="fill" style="width:85%; background:var(--amber);"></div></div><span class="val">85%</span></div>
+            <div class="grade-bar-row"><span class="lbl">Biology</span><div class="track"><div class="fill" style="width:79%; background:var(--amber);"></div></div><span class="val">79%</span></div>
+            <div class="grade-bar-row"><span class="lbl">English</span><div class="track"><div class="fill" style="width:90%;"></div></div><span class="val">90%</span></div>
+            <div class="grade-bar-row"><span class="lbl">History</span><div class="track"><div class="fill" style="width:94%;"></div></div><span class="val">94%</span></div>
+          </div>
+          <div class="card" style="grid-column:1 / -1;">
+            <div class="section-head"><h3 style="font-size:14.5px;">Documents</h3><a class="link-action" data-goto="resources">Open Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a></div>
+            <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">Term 1 Report Card (Draft)</div><div class="fmeta">Academic Office · PDF, 180 KB</div></div><button class="btn-sm ghost">Download</button></div>
+            <div class="doc-row"><div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div style="flex:1;"><div class="fname">Enrollment Certificate</div><div class="fmeta">Administration · PDF, 95 KB</div></div><button class="btn-sm ghost">Download</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NOTIFICATIONS VIEW ===================== -->
+      <section class="view" id="view-notifications">
+        <div class="section-head"><div><h3>Notifications</h3><div class="sub">Everything that needs your attention, in order</div></div></div>
+        <div class="filter-bar"><button class="chip-filter active">All</button><button class="chip-filter">Deadlines</button><button class="chip-filter">Timetable</button><button class="chip-filter">Announcements</button><button class="chip-filter">Communities</button></div>
+        <div class="notif-full"><div class="ic" style="background:var(--red-bg); color:var(--red);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></div><div><h5>Deadline Tomorrow</h5><p>Physics — Motion &amp; Forces Assignment is due tomorrow at 11:59 PM.</p><span class="time">2 hours ago</span></div></div>
+        <div class="notif-full"><div class="ic" style="background:var(--amber-bg); color:var(--amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg></div><div><h5>Timetable Changed</h5><p>Physics moved from Lab 2 to Lab 3, effective today.</p><span class="time">5 hours ago</span></div></div>
+        <div class="notif-full"><div class="ic" style="background:var(--blue-bg); color:var(--blue);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v5h5"/></svg></div><div><h5>New School Announcement</h5><p>Science Fair registration is now open — teams of up to 3 students.</p><span class="time">Yesterday</span></div></div>
+        <div class="notif-full"><div class="ic" style="background:var(--indigo-50); color:var(--indigo);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg></div><div><h5>Community Activity</h5><p>Computer Science Club posted about the upcoming robotics competition.</p><span class="time">Yesterday</span></div></div>
+        <div class="notif-full"><div class="ic" style="background:var(--green-bg); color:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h5>Assignment Graded</h5><p>Your History essay "WWI — Causes &amp; Consequences" was graded: 94%.</p><span class="time">2 days ago</span></div></div>
+      </section>
+
+      <!-- ===================== SETTINGS / SECURITY VIEW ===================== -->
+      <section class="view" id="view-settings">
+        <div class="section-head"><div><h3>Profile &amp; Security</h3><div class="sub">Manage your account and how it's protected</div></div></div>
+        <div class="portal-grid">
+          <div class="card">
+            <div class="section-head"><h3 style="font-size:14.5px;">Account</h3><span class="role-badge" id="settingsRole">Student access</span></div>
+            <div class="info-row"><span>Name</span><b>Alex Karim</b></div>
+            <div class="info-row"><span>Email</span><b>alex.karim@studentsync.school</b></div>
+            <div class="info-row"><span>Password</span><b>Last changed 41 days ago</b></div>
+            <div class="info-row"><span>Session</span><b style="color:var(--green);">Encrypted &amp; active</b></div>
+          </div>
+          <div class="card">
+            <div class="section-head"><h3 style="font-size:14.5px;">Security Settings</h3></div>
+            <div class="toggle-row"><div><h5>Two-factor authentication</h5><p>Adds a one-time code when signing in from a new device</p></div><div class="switch on" data-switch><div class="knob"></div></div></div>
+            <div class="toggle-row"><div><h5>Login alerts</h5><p>Get notified when your account is accessed</p></div><div class="switch on" data-switch><div class="knob"></div></div></div>
+            <div class="toggle-row"><div><h5>Show profile to communities</h5><p>Classmates in your communities can see your name and grade</p></div><div class="switch" data-switch><div class="knob"></div></div></div>
+          </div>
+          <div class="card" style="grid-column:1 / -1;">
+            <div class="section-head"><h3 style="font-size:14.5px;">Role-Based Access</h3><div class="sub" style="margin-left:auto;">What your account can see &amp; do</div></div>
+            <div class="access-grid">
+              <div class="access-col" id="accessStudent">
+                <h6>Student</h6>
+                <ul>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Personal tasks</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Schedule &amp; timetable</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Grades (view only)</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Communities</li>
+                </ul>
+              </div>
+              <div class="access-col dim" id="accessTeacher">
+                <h6>Teacher</h6>
+                <ul>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Assignments (create/grade)</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Class announcements</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Class rosters</li>
+                </ul>
+              </div>
+              <div class="access-col dim" id="accessAdmin">
+                <h6>Administrator</h6>
+                <ul>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>School-wide news</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>User management</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Timetable management</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>System settings</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="grid-column:1 / -1;" data-role-only="Administrator">
+            <div class="section-head"><h3 style="font-size:14.5px;">User Management</h3><div class="sub" style="margin-left:auto;">Grant or change access for any account</div></div>
+            <table class="users-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-only-note" data-role-only="Student,Teacher" id="adminGateNote" style="grid-column:1 / -1;">
+            User management is only visible to Administrators. Switch role above to preview it.
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="rightbar">
+      <div class="rb-card">
+        <div class="rb-title">Notifications <a class="link-action" data-goto="notifications" style="font-size:11.5px;">View all</a></div>
+        <div class="notif-item"><div class="notif-dot red"></div><p><b>Deadline Tomorrow</b><br>Physics Project due 11:59 PM.<span class="time">2h ago</span></p></div>
+        <div class="notif-item"><div class="notif-dot amber"></div><p><b>Timetable Changed</b><br>Physics moved to Lab 3.<span class="time">5h ago</span></p></div>
+        <div class="notif-item"><div class="notif-dot blue"></div><p><b>New Announcement</b><br>Science Fair registration is open.<span class="time">1d ago</span></p></div>
+      </div>
+
+      <div class="rb-card">
+        <div class="rb-title">Upcoming Events</div>
+        <div class="event-item"><div class="event-date"><b>28</b><span>Aug</span></div><div><h5>Science Fair Registration Closes</h5><p>End of day</p></div></div>
+        <div class="event-item"><div class="event-date"><b>02</b><span>Sep</span></div><div><h5>Mid-Term Progress Reports</h5><p>Sent to parents</p></div></div>
+        <div class="event-item"><div class="event-date"><b>05</b><span>Sep</span></div><div><h5>Robotics Competition Sign-up</h5><p>CS Club</p></div></div>
+      </div>
+
+      <div class="rb-card security-card">
+        <div class="rb-title">Account Security</div>
+        <div class="sec-status">
+          <svg class="ring" viewBox="0 0 36 36"><path d="M18 2a16 16 0 1 1 0 32 16 16 0 0 1 0-32" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3"/><path d="M18 2a16 16 0 1 1 0 32 16 16 0 0 1 0-32" fill="none" stroke="#3FD08A" stroke-width="3" stroke-dasharray="88 100" stroke-linecap="round"/></svg>
+          <div><b>Good</b><span>88 / 100 security score</span></div>
+        </div>
+        <ul class="sec-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>Two-factor authentication on</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>Strong password set</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>Session encrypted</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-bar" id="mobileBar">
+  <button class="active" data-target="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Home</button>
+  <button data-target="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Tasks</button>
+  <button data-target="timetable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg>Timetable</button>
+  <button data-target="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v5h5"/></svg>News</button>
+  <button data-target="portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Portal</button>
+</div>
+
+<!-- TASK MODAL (create / edit) -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">New Task</h3>
+    <div class="sub">Visible to students the moment you save. Urgency is calculated automatically from the due date.</div>
+    <div class="modal-grid">
+      <div class="modal-field"><label>Subject</label><input id="fSubject" placeholder="e.g. Physics"></div>
+      <div class="modal-field"><label>Teacher</label><input id="fTeacher" placeholder="e.g. Ms. Sara Younis"></div>
+    </div>
+    <div class="modal-field"><label>Task title</label><input id="fTitle" placeholder="e.g. Motion &amp; Forces Assignment"></div>
+    <div class="modal-field"><label>Description / instructions</label><textarea id="fDesc" placeholder="Instructions for students…"></textarea></div>
+    <div class="modal-grid">
+      <div class="modal-field"><label>Due date</label><input id="fDate" type="date"></div>
+      <div class="modal-field"><label>Due time</label><input id="fTime" type="time" value="17:00"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="modalCancel">Cancel</button>
+      <button type="button" class="save-btn" id="modalSave">Save task</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+// STORAGE LAYER — uses the persistent artifact storage when available
+// (window.storage), and falls back to an in-memory store so the
+// prototype still works if opened outside that environment.
+// ================================================================
+const _mem = {};
+const storageAPI = {
+  async get(key, shared=false){
+    if(window.storage){
+      try{ return await window.storage.get(key, shared); }
+      catch(e){ return null; }
+    }
+    const k=(shared?'s:':'p:')+key;
+    return _mem.hasOwnProperty(k) ? {key, value:_mem[k], shared} : null;
+  },
+  async set(key, value, shared=false){
+    if(window.storage){
+      try{ return await window.storage.set(key, value, shared); }
+      catch(e){ console.error('storage.set failed', e); return null; }
+    }
+    const k=(shared?'s:':'p:')+key;
+    _mem[k]=value;
+    return {key, value, shared};
+  }
+};
+const TASKS_KEY = 'studentsync-tasks-v1';
+const USERS_KEY = 'studentsync-users-v1';
+
+function esc(s){ const d=document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; }
+
+function seedTasks(){
+  const d = new Date();
+  const iso = (offsetDays)=>{ const x=new Date(d); x.setDate(x.getDate()+offsetDays); return x.toISOString().slice(0,10); };
+  return [
+    {id:1, subject:'Biology', title:'Cell Structure Lab Writeup', teacher:'Dr. Mona Fahmy', dueDate:iso(-1), dueTime:'17:00', description:'Write up observations from the microscope lab.', status:'In Progress', progress:20, createdBy:'Dr. Mona Fahmy'},
+    {id:2, subject:'Mathematics', title:'Quadratic Functions Worksheet', teacher:'Mr. Ahmed Nasser', dueDate:iso(0), dueTime:'17:00', description:'Complete questions 1–20 on quadratic factoring.', status:'In Progress', progress:40, createdBy:'Mr. Ahmed Nasser'},
+    {id:3, subject:'Physics', title:'Motion & Forces Assignment', teacher:'Ms. Sara Younis', dueDate:iso(1), dueTime:'23:59', description:'Problem set on Newton\u2019s laws, questions 1–15.', status:'In Progress', progress:70, createdBy:'Ms. Sara Younis'},
+    {id:4, subject:'Chemistry', title:'Lab Report — Titration Experiment', teacher:'Dr. Layla Hassan', dueDate:iso(4), dueTime:'15:00', description:'Write the full lab report for the acid-base titration.', status:'In Progress', progress:10, createdBy:'Dr. Layla Hassan'},
+    {id:5, subject:'English', title:'Persuasive Speech Presentation', teacher:'Mr. Omar Fathy', dueDate:iso(2), dueTime:'09:00', description:'Prepare a 3-minute persuasive speech on a topic of your choice.', status:'Not Started', progress:0, createdBy:'Mr. Omar Fathy'},
+    {id:6, subject:'History', title:'WWI Essay — Causes & Consequences', teacher:'Ms. Nourhan Adel', dueDate:iso(-3), dueTime:'23:59', description:'1200-word essay on the causes of WWI.', status:'Completed', progress:100, createdBy:'Ms. Nourhan Adel'}
+  ];
+}
+function seedUsers(){
+  return [
+    {id:1, name:'Alex Karim', email:'alex.karim@studentsync.school', role:'Student'},
+    {id:2, name:'Sara Younis', email:'sara.younis@studentsync.school', role:'Teacher'},
+    {id:3, name:'Ahmed Nasser', email:'ahmed.nasser@studentsync.school', role:'Teacher'},
+    {id:4, name:'Hassan Adly', email:'hassan.adly@studentsync.school', role:'Administrator'}
+  ];
+}
+
+let TASKS = [];
+let USERS = [];
+let editingTaskId = null;
+let currentFilter = 'all';
+let selectedRole = 'Student';
+
+async function loadTasks(){
+  const res = await storageAPI.get(TASKS_KEY, true);
+  if(!res){ TASKS = seedTasks(); await storageAPI.set(TASKS_KEY, JSON.stringify(TASKS), true); }
+  else { try{ TASKS = JSON.parse(res.value); }catch(e){ TASKS = seedTasks(); } }
+}
+async function saveTasks(){ await storageAPI.set(TASKS_KEY, JSON.stringify(TASKS), true); }
+async function loadUsers(){
+  const res = await storageAPI.get(USERS_KEY, true);
+  if(!res){ USERS = seedUsers(); await storageAPI.set(USERS_KEY, JSON.stringify(USERS), true); }
+  else { try{ USERS = JSON.parse(res.value); }catch(e){ USERS = seedUsers(); } }
+}
+async function saveUsers(){ await storageAPI.set(USERS_KEY, JSON.stringify(USERS), true); }
+
+// ---- Urgency / formatting helpers ----
+function urgency(t){
+  if(t.status==='Completed') return 'done';
+  const due = new Date(t.dueDate+'T'+t.dueTime);
+  const diffH = (due-new Date())/3600000;
+  if(diffH<0) return 'overdue';
+  if(diffH<28) return 'today';
+  if(diffH<96) return 'soon';
+  return 'upcoming';
+}
+function formatDue(t){
+  if(t.status==='Completed') return 'Submitted';
+  const due = new Date(t.dueDate+'T'+t.dueTime);
+  const now = new Date();
+  const dayDiff = Math.round((new Date(due.toDateString()) - new Date(now.toDateString()))/86400000);
+  const timeStr = due.toLocaleTimeString('en-US',{hour:'numeric', minute:'2-digit'});
+  if(dayDiff < 0){
+    const days = Math.abs(dayDiff);
+    return 'Was due '+(days===1?'yesterday':days+' days ago')+', '+timeStr;
+  }
+  if(dayDiff===0) return 'Due today — '+timeStr;
+  if(dayDiff===1) return 'Due tomorrow, '+timeStr;
+  if(dayDiff<7) return 'Due '+due.toLocaleDateString('en-US',{weekday:'long'})+', '+timeStr;
+  return 'Due '+due.toLocaleDateString('en-US',{month:'short', day:'numeric'})+', '+timeStr;
+}
+const PILL_TEXT = {overdue:'Overdue', today:'Due today', soon:'Due soon', upcoming:'Upcoming', done:'Completed'};
+const BAR_CLASS = {overdue:'p-urgent', today:'p-urgent', soon:'p-soon', upcoming:'p-later', done:'p-done'};
+const FLAG_CLASS = {overdue:'today', today:'today', soon:'soon', upcoming:'upcoming', done:'done'};
+const EMOJI = {overdue:'🔴', today:'🔴', soon:'🟠', upcoming:'🟡', done:'🟢'};
+
+function taskRowHTML(t){
+  const u = urgency(t);
+  const fillStyle = (u==='overdue'||u==='today') ? 'background:var(--red);' : (u==='done' ? 'background:var(--green);' : '');
+  return `
+  <div class="task-row" data-id="${t.id}">
+    <div class="priority-bar ${BAR_CLASS[u]}"></div>
+    <div class="task-main">
+      <div class="subject-tag">${esc(t.subject)}</div>
+      <h4>${esc(t.title)}</h4>
+      <div class="meta"><span><b>${esc(t.teacher)}</b></span><span>${formatDue(t)}</span><span class="created-by">Added by ${esc(t.createdBy||'Teacher')}</span></div>
+    </div>
+    <div class="task-progress">
+      <div class="progress-track"><div class="progress-fill" style="width:${t.progress}%; ${fillStyle}"></div></div>
+      <div class="progress-label">${t.status==='Not Started' ? 'Not started' : t.progress+'%'}</div>
+    </div>
+    <div class="task-actions" data-role-only="Student">
+      <select class="status-select" data-action="status" data-id="${t.id}" aria-label="Update status">
+        <option value="Not Started" ${t.status==='Not Started'?'selected':''}>Not started</option>
+        <option value="In Progress" ${t.status==='In Progress'?'selected':''}>In progress</option>
+        <option value="Completed" ${t.status==='Completed'?'selected':''}>Completed</option>
+      </select>
+      <input class="progress-slider" type="range" min="0" max="100" value="${t.progress}" data-action="progress" data-id="${t.id}" aria-label="Update progress">
+    </div>
+    <span class="status-pill ${u}">${PILL_TEXT[u]}</span>
+    <div class="task-actions" data-role-only="Teacher,Administrator">
+      <button class="icon-mini" data-action="edit" data-id="${t.id}" aria-label="Edit task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+      <button class="icon-mini danger" data-action="delete" data-id="${t.id}" aria-label="Delete task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+    </div>
+  </div>`;
+}
+function deadlineCardHTML(t){
+  const u = urgency(t);
+  return `<div class="deadline-card"><div class="urgency-flag ${FLAG_CLASS[u]}"></div><div class="subject-tag">${esc(t.subject)}</div><h4>${esc(t.title)}</h4><div class="teacher">${esc(t.teacher)}</div><div class="due">${EMOJI[u]} ${formatDue(t).replace(/^Due |^Was due /,'')}<span>${t.progress}%</span></div></div>`;
+}
+
+function applyRoleHiddenState(){
+  document.querySelectorAll('[data-role-only]').forEach(el=>{
+    const allowed = el.dataset.roleOnly.split(',').map(s=>s.trim());
+    el.classList.toggle('role-hidden', !allowed.includes(selectedRole));
+  });
+}
+function applyRoleVisibility(role){
+  selectedRole = role;
+  applyRoleHiddenState();
+  const subtitle = role==='Student' ? 'Grade 11' : role==='Teacher' ? 'Science Dept.' : 'System Admin';
+  document.getElementById('roleLabel').textContent = role + ' · ' + subtitle;
+  document.getElementById('settingsRole').textContent = role + ' access';
+  document.querySelectorAll('.access-col').forEach(c=>c.classList.add('dim'));
+  const map = {Student:'accessStudent', Teacher:'accessTeacher', Administrator:'accessAdmin'};
+  const target = document.getElementById(map[role]);
+  if(target) target.classList.remove('dim');
+  document.querySelectorAll('[data-switch-role]').forEach(b=>b.classList.toggle('current', b.dataset.switchRole===role));
+}
+
+function renderTasks(filter){
+  currentFilter = filter || currentFilter;
+  const list = document.getElementById('tasksFullList');
+  if(!list) return;
+  let items = TASKS.slice().sort((a,b)=> new Date(a.dueDate+'T'+a.dueTime) - new Date(b.dueDate+'T'+b.dueTime));
+  if(currentFilter !== 'all'){
+    items = items.filter(t=>{
+      const u = urgency(t);
+      const label = t.status==='Completed' ? 'Completed' : (u==='overdue' ? 'Overdue' : t.status);
+      return label === currentFilter;
+    });
+  }
+  list.innerHTML = items.length ? items.map(taskRowHTML).join('') : '<div class="empty-note">No tasks match this filter.</div>';
+  const sub = document.getElementById('tasksSub');
+  if(sub) sub.textContent = TASKS.length + ' task' + (TASKS.length!==1?'s':'') + ' across all subjects';
+  applyRoleHiddenState();
+}
+function renderDashboard(){
+  const focus = document.getElementById('dashFocusList');
+  if(focus){
+    const top = TASKS.filter(t=>t.status!=='Completed').sort((a,b)=> new Date(a.dueDate+'T'+a.dueTime) - new Date(b.dueDate+'T'+b.dueTime)).slice(0,3);
+    focus.innerHTML = top.length ? top.map(taskRowHTML).join('') : '<div class="empty-note">Nothing urgent right now — nice work.</div>';
+  }
+  const dl = document.getElementById('dashDeadlines');
+  if(dl){
+    const top5 = TASKS.slice().sort((a,b)=> new Date(a.dueDate+'T'+a.dueTime) - new Date(b.dueDate+'T'+b.dueTime)).slice(0,5);
+    dl.innerHTML = top5.map(deadlineCardHTML).join('');
+  }
+  applyRoleHiddenState();
+}
+function updateTaskBadge(){
+  const badge = document.getElementById('taskBadge');
+  if(!badge) return;
+  const n = TASKS.filter(t=> t.status!=='Completed' && (urgency(t)==='today' || urgency(t)==='overdue')).length;
+  if(n>0){ badge.textContent = n; badge.style.display = 'inline-block'; }
+  else{ badge.style.display = 'none'; }
+}
+function renderUsers(){
+  const body = document.getElementById('usersTableBody');
+  if(!body) return;
+  body.innerHTML = USERS.map(u=>`
+    <tr>
+      <td>${esc(u.name)}</td>
+      <td>${esc(u.email)}</td>
+      <td><select data-action="role" data-uid="${u.id}" aria-label="Change role for ${esc(u.name)}">
+        <option value="Student" ${u.role==='Student'?'selected':''}>Student</option>
+        <option value="Teacher" ${u.role==='Teacher'?'selected':''}>Teacher</option>
+        <option value="Administrator" ${u.role==='Administrator'?'selected':''}>Administrator</option>
+      </select></td>
+    </tr>`).join('');
+}
+function renderAll(){
+  renderTasks(currentFilter);
+  renderDashboard();
+  renderUsers();
+  updateTaskBadge();
+}
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=> el.classList.remove('show'), 2600);
+}
+
+// ---- Task field interactions (status / progress / user role changes) ----
+async function onTaskFieldChange(e){
+  const target = e.target;
+  if(target.dataset.action === 'status'){
+    const t = TASKS.find(x=>String(x.id)===String(target.dataset.id));
+    if(!t) return;
+    t.status = target.value;
+    if(t.status==='Completed') t.progress = 100;
+    if(t.status==='Not Started') t.progress = 0;
+    await saveTasks(); renderAll(); showToast('Status updated.');
+  } else if(target.dataset.action === 'progress'){
+    const t = TASKS.find(x=>String(x.id)===String(target.dataset.id));
+    if(!t) return;
+    t.progress = Number(target.value);
+    if(t.progress>0 && t.status==='Not Started') t.status = 'In Progress';
+    if(t.progress===100) t.status = 'Completed';
+    if(t.progress<100 && t.status==='Completed') t.status = 'In Progress';
+    await saveTasks(); renderAll(); showToast('Progress saved.');
+  } else if(target.dataset.action === 'role'){
+    const u = USERS.find(x=>String(x.id)===String(target.dataset.uid));
+    if(!u) return;
+    u.role = target.value;
+    await saveUsers(); showToast(u.name + ' now has ' + u.role + ' access.');
+  }
+}
+async function onTaskActionClick(e){
+  const btn = e.target.closest('[data-action]');
+  if(!btn) return;
+  if(btn.dataset.action === 'edit'){ openTaskModal(btn.dataset.id); }
+  else if(btn.dataset.action === 'delete'){
+    const t = TASKS.find(x=>String(x.id)===String(btn.dataset.id));
+    if(t && confirm('Delete "'+t.title+'"? Students will no longer see this task.')){
+      TASKS = TASKS.filter(x=>String(x.id)!==String(t.id));
+      await saveTasks(); renderAll(); showToast('Task deleted.');
+    }
+  }
+}
+[document.getElementById('tasksFullList'), document.getElementById('dashFocusList')].forEach(el=>{
+  el.addEventListener('change', onTaskFieldChange);
+  el.addEventListener('click', onTaskActionClick);
+});
+document.getElementById('usersTableBody').addEventListener('change', onTaskFieldChange);
+
+// ---- Task modal (create / edit) ----
+function openTaskModal(id){
+  editingTaskId = id || null;
+  if(id){
+    const t = TASKS.find(x=>String(x.id)===String(id));
+    if(!t) return;
+    document.getElementById('modalTitle').textContent = 'Edit Task';
+    document.getElementById('fSubject').value = t.subject;
+    document.getElementById('fTitle').value = t.title;
+    document.getElementById('fDesc').value = t.description || '';
+    document.getElementById('fDate').value = t.dueDate;
+    document.getElementById('fTime').value = t.dueTime;
+    document.getElementById('fTeacher').value = t.teacher;
+  } else {
+    document.getElementById('modalTitle').textContent = 'New Task';
+    ['fSubject','fTitle','fDesc','fTeacher'].forEach(fid=> document.getElementById(fid).value = '');
+    document.getElementById('fDate').value = new Date().toISOString().slice(0,10);
+    document.getElementById('fTime').value = '17:00';
+  }
+  document.getElementById('taskModal').classList.add('open');
+}
+document.getElementById('newTaskBtn').addEventListener('click', ()=> openTaskModal(null));
+document.getElementById('modalCancel').addEventListener('click', ()=> document.getElementById('taskModal').classList.remove('open'));
+document.getElementById('taskModal').addEventListener('click', (e)=>{ if(e.target.id==='taskModal') e.currentTarget.classList.remove('open'); });
+document.getElementById('modalSave').addEventListener('click', async ()=>{
+  const subject = document.getElementById('fSubject').value.trim();
+  const title = document.getElementById('fTitle').value.trim();
+  const teacher = document.getElementById('fTeacher').value.trim() || 'Staff';
+  const dueDate = document.getElementById('fDate').value;
+  const dueTime = document.getElementById('fTime').value || '17:00';
+  const description = document.getElementById('fDesc').value.trim();
+  if(!subject || !title || !dueDate){ showToast('Please fill in subject, title and due date.'); return; }
+  let msg;
+  if(editingTaskId){
+    const t = TASKS.find(x=>String(x.id)===String(editingTaskId));
+    Object.assign(t, {subject, title, teacher, dueDate, dueTime, description});
+    msg = 'Task updated.';
+  } else {
+    TASKS.push({id:Date.now(), subject, title, teacher, dueDate, dueTime, description, status:'Not Started', progress:0, createdBy:teacher});
+    msg = 'Task added — visible to students now.';
+  }
+  await saveTasks();
+  document.getElementById('taskModal').classList.remove('open');
+  renderAll();
+  showToast(msg);
+});
+
+// ---- Task filter chips (data-driven) ----
+document.querySelectorAll('#taskFilterBar button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#taskFilterBar button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTasks(btn.dataset.filter);
+  });
+});
+
+// ---- Role switcher (topbar, demo convenience for testing all three roles) ----
+document.getElementById('profileChipBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  document.getElementById('roleMenu').classList.toggle('open');
+});
+document.addEventListener('click', ()=> document.getElementById('roleMenu').classList.remove('open'));
+document.querySelectorAll('[data-switch-role]').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    applyRoleVisibility(btn.dataset.switchRole);
+    renderAll();
+    document.getElementById('roleMenu').classList.remove('open');
+    showToast('Now viewing as ' + btn.dataset.switchRole + '.');
+  });
+});
+
+// ---- Password show/hide ----
+document.getElementById('pwToggle').addEventListener('click', function(){
+  const pw = document.getElementById('pw');
+  const isPw = pw.type === 'password';
+  pw.type = isPw ? 'text' : 'password';
+  pw.value = isPw ? 'MySchool!Pass92' : '••••••••••••';
+  this.textContent = isPw ? 'Hide' : 'Show';
+});
+
+// ---- Role selection on login screen ----
+let loginSelectedRole = 'Student';
+document.querySelectorAll('.role-toggle button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.role-toggle button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    loginSelectedRole = btn.dataset.role;
+  });
+});
+
+// ---- Login submit ----
+document.getElementById('loginBtn').addEventListener('click', async function(){
+  this.textContent = 'Signing in…';
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').classList.add('visible');
+  applyRoleVisibility(loginSelectedRole);
+  try{
+    await loadTasks();
+    await loadUsers();
+    renderAll();
+  }catch(err){
+    console.error(err);
+    showToast('Could not load saved data — showing defaults.');
+    TASKS = seedTasks(); USERS = seedUsers(); renderAll();
+  }
+});
+
+// ---- Sidebar / mobile nav routing ----
+function goToView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el = document.getElementById('view-'+name);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.target===name));
+  document.querySelectorAll('#mobileBar button').forEach(n=>n.classList.toggle('active', n.dataset.target===name));
+  document.querySelector('.content').scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.nav-item, #mobileBar button').forEach(item=>{
+  item.addEventListener('click', ()=> goToView(item.dataset.target));
+});
+document.querySelectorAll('[data-goto]').forEach(item=>{
+  item.addEventListener('click', (e)=>{ e.preventDefault(); goToView(item.dataset.goto); });
+});
+
+// ---- Timetable Today/Week toggle (dashboard card only, cosmetic) ----
+document.querySelectorAll('.tt-toggle').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+
+// ---- News category filter chips ----
+document.querySelectorAll('.news-cats').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+
+// ---- Generic chip filter toggles (Communities / Resources / Notifications — cosmetic only) ----
+document.querySelectorAll('.filter-bar:not(#taskFilterBar), .tabs-row').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+
+// ---- Security toggle switches ----
+document.querySelectorAll('[data-switch]').forEach(sw=>{
+  sw.addEventListener('click', ()=> sw.classList.toggle('on'));
+});
+
+// ---- Live date in hero ----
+(function(){
+  const d = new Date();
+  const opts = { weekday: 'long', month: 'short', day: 'numeric' };
+  document.getElementById('heroDate').textContent = d.toLocaleDateString('en-US', opts);
+})();
+</script>
+
+</body>
+</html>
